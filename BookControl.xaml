@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="BookProjectShira.BookControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:BookProjectShira"
+             Height="160" Width="400"
+             MouseEnter="UserControl_MouseEnter">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <local:ReturnStatusConverter x:Key="ReturnStatusConverter" />
+    </UserControl.Resources>
+
+    <Border CornerRadius="10"
+            Background="WhiteSmoke"
+            BorderBrush="#CCCCCC"
+            BorderThickness="1"
+            Padding="10"
+            Margin="10">
+        <StackPanel Orientation="Horizontal">
+            <Image Source="{Binding Book.ImagePath}"
+                   Width="100" Height="130"
+                   Margin="0,0,15,0"
+                   Stretch="UniformToFill"
+                   ClipToBounds="True"
+                   HorizontalAlignment="Left" />
+
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Book.Name}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#333333"
+                           Margin="0,0,0,4"/>
+
+                <TextBlock Text="{Binding Book.Language}"
+                           FontStyle="Italic"
+                           Foreground="#666666"
+                           Margin="0,0,0,4"/>
+
+                <TextBlock Text="{Binding Book.NumberOfPages, StringFormat=Pages: {0}}"
+                           Foreground="#444444"
+                           Margin="0,0,0,4"/>
+
+                <!-- Borrowed date -->
+                <TextBlock Text="{Binding Book.DateBorrowed, StringFormat='Borrowed: {}{0:MMM dd, yyyy}'}"
+                           Foreground="#444444"
+                           Margin="0,0,0,2"/>
+
+                <!-- Return info or 'not yet returned' -->
+                <TextBlock Foreground="#888888"
+                           Margin="0,2,0,0">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{StaticResource ReturnStatusConverter}">
+                            <Binding Path="Book.ReturnDate"/>
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
